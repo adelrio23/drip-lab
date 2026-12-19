@@ -1,0 +1,15 @@
+{
+  "appId": "com.riverdevelopment.driplab",
+  "appName": "Drip Lab",
+  "webDir": "www",
+  "backgroundColor": "#080B18",
+  "loggingBehavior": "none",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#080B18",
+    "allowsLinkPreview": false,
+    "scrollEnabled": false,
+    "preferredContentMode": "mobile",
+    "webContentsDebuggingEnabled": false
+  }
+}

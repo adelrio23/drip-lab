@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Drip Lab</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Shared SVG gradients directly under <body> (never display:none, so Safari/WKWebView url(#...) always resolves) -->
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true">
+    <defs>
+      <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FFF5B8"/>
+        <stop offset="48%" stop-color="#FFC436"/>
+        <stop offset="100%" stop-color="#C96B08"/>
+      </linearGradient>
+      <linearGradient id="gGoldRim" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FFF9D6"/>
+        <stop offset="100%" stop-color="#9A4A04"/>
+      </linearGradient>
+      <linearGradient id="gCyan" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#B8FFFF"/>
+        <stop offset="50%" stop-color="#1FE0FF"/>
+        <stop offset="100%" stop-color="#096CA8"/>
+      </linearGradient>
+      <linearGradient id="gRuby" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FFB2C5"/>
+        <stop offset="50%" stop-color="#FF3D6E"/>
+        <stop offset="100%" stop-color="#9B0D3A"/>
+      </linearGradient>
+      <linearGradient id="gEmerald" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#AEFFCA"/>
+        <stop offset="50%" stop-color="#22E584"/>
+        <stop offset="100%" stop-color="#0B7B48"/>
+      </linearGradient>
+      <linearGradient id="gViolet" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#E7BFFF"/>
+        <stop offset="50%" stop-color="#9D4DFF"/>
+        <stop offset="100%" stop-color="#4C1499"/>
+      </linearGradient>
+      <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="rgba(255,255,255,0.85)"/>
+        <stop offset="55%" stop-color="rgba(165,225,255,0.45)"/>
+        <stop offset="100%" stop-color="rgba(90,155,230,0.22)"/>
+      </linearGradient>
+      <linearGradient id="gChest" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#A55B2B"/>
+        <stop offset="100%" stop-color="#4F230B"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Full-bleed live Luminous Alchemy Canvas -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Floating Toast Feedback -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <!-- ==================== HOME SCREEN ==================== -->
+  <section id="home-screen" class="screen active">
+    <header class="top-bar">
+      <button id="home-coins-btn" class="coin-pill" aria-label="Open Alchemist Shop">
+        <svg class="ic-coin" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="url(#gGold)" stroke="url(#gGoldRim)" stroke-width="2"/><circle cx="14" cy="14" r="8.2" fill="none" stroke="#FFF4B8" stroke-opacity="0.7" stroke-width="1.4"/><path d="M14 8.2L16.2 12.6L20.2 14L16.2 15.4L14 19.8L11.8 15.4L7.8 14L11.8 12.6Z" fill="#FFF8D6"/></svg>
+        <span class="coin-count">150</span>
+        <span class="coin-plus">+</span>
+      </button>
+      <div class="top-right-actions">
+        <button id="home-shop-btn" class="icon-btn gold-tint" aria-label="Shop">
+          <svg viewBox="0 0 24 24"><path d="M4 9.5L6.5 4h11L20 9.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9.5Z" fill="url(#gGold)" stroke="#FFF4B8" stroke-width="1.4"/><path d="M4 9.5h16" stroke="#8F4300" stroke-width="1.6"/><circle cx="12" cy="15" r="2.2" fill="#FFF7D0"/></svg>
+        </button>
+        <button id="home-settings-btn" class="icon-btn" aria-label="Settings">
+          <svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm8.2 2.4-1.6-.5a6.8 6.8 0 0 0-.7-1.6l.8-1.5a1 1 0 0 0-.2-1.2l-1.4-1.4a1 1 0 0 0-1.2-.2l-1.5.8a6.8 6.8 0 0 0-1.6-.7L12.3 3a1 1 0 0 0-1-.7h-2a1 1 0 0 0-1 .7l-.5 1.6a6.8 6.8 0 0 0-1.6.7l-1.5-.8a1 1 0 0 0-1.2.2L2.1 6.1a1 1 0 0 0-.2 1.2l.8 1.5a6.8 6.8 0 0 0-.7 1.6l-1.6.5a1 1 0 0 0-.7 1v2a1 1 0 0 0 .7 1l1.6.5c.2.6.4 1.1.7 1.6l-.8 1.5a1 1 0 0 0 .2 1.2l1.4 1.4a1 1 0 0 0 1.2.2l1.5-.8c.5.3 1 .5 1.6.7l.5 1.6a1 1 0 0 0 1 .7h2a1 1 0 0 0 1-.7l.5-1.6c.6-.2 1.1-.4 1.6-.7l1.5.8a1 1 0 0 0 1.2-.2l1.4-1.4a1 1 0 0 0 .2-1.2l-.8-1.5c.3-.5.5-1 .7-1.6l1.6-.5a1 1 0 0 0 .7-1v-2a1 1 0 0 0-.7-1Z" fill="url(#gCyan)" stroke="#D8FFFF" stroke-width="1.1"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="home-hero">
+      <div class="brand-crest">
+        <span class="crest-eyebrow">LUMINOUS ALCHEMY</span>
+        <h1 class="brand-title">DRIP LAB</h1>
+        <p class="brand-tagline">Pour elixirs. Ignite Catalyst Rings. Uncork mystery flasks.</p>
+      </div>
+
+      <!-- Spacer letting the live animated hero vials on the Canvas shine -->
+      <div class="home-canvas-window" aria-hidden="true"></div>
+
+      <div class="home-stats-strip">
+        <div class="stat-chip">
+          <svg viewBox="0 0 24 24"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5Z" fill="url(#gGold)" stroke="#FFF5C2" stroke-width="1.2"/></svg>
+          <div>
+            <div class="stat-label">LEVEL</div>
+            <div id="home-level-val" class="stat-val">1</div>
+          </div>
+        </div>
+        <div class="stat-chip">
+          <svg viewBox="0 0 24 24"><path d="M12.6 2.5c.4 3.4-2.3 5-2.3 7.7 0 1.5 1.1 2.7 2.5 2.7 2.1 0 3.2-1.9 3.1-4.3 2.5 2 3.8 4.8 3.8 7.5A7.7 7.7 0 0 1 12 23a7.7 7.7 0 0 1-7.7-7.7c0-4.4 3.3-8.4 8.3-12.8Z" fill="url(#gRuby)" stroke="#FFD0DC" stroke-width="1.1"/></svg>
+          <div>
+            <div class="stat-label">STREAK</div>
+            <div id="home-streak-val" class="stat-val">0</div>
+          </div>
+        </div>
+        <div class="stat-chip">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="url(#gCyan)" stroke-width="2.4"/><path d="M12 5.5 14 10l4.5 2-4.5 2-2 4.5-2-4.5L5.5 12 10 10l2-4.5Z" fill="url(#gGold)"/></svg>
+          <div>
+            <div class="stat-label">PURIFIED</div>
+            <div id="home-purified-val" class="stat-val">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-cta-stack">
+        <button id="play-btn" class="btn-primary btn-play">
+          <svg viewBox="0 0 24 24"><path d="M7 4.8v14.4c0 1 .9 1.6 1.8 1.1l11.5-7.2a1.3 1.3 0 0 0 0-2.2L8.8 3.7C7.9 3.2 7 3.8 7 4.8Z" fill="#0A1B2E"/></svg>
+          <span id="play-btn-label">PLAY LEVEL 1</span>
+        </button>
+
+        <div class="home-secondary-row">
+          <button id="daily-btn" class="btn-secondary btn-daily">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="url(#gGold)"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" stroke="#FFE58A" stroke-width="2.1" stroke-linecap="round"/></svg>
+            <div class="btn-daily-text">
+              <span class="btn-daily-title">Daily Alchemy</span>
+              <span id="daily-status-sub" class="btn-daily-sub">+50 Coins · Ready</span>
+            </div>
+          </button>
+
+          <button id="levels-btn" class="btn-secondary btn-levels">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="2" fill="url(#gCyan)"/><rect x="14" y="4" width="7" height="7" rx="2" fill="url(#gViolet)"/><rect x="3" y="13" width="7" height="7" rx="2" fill="url(#gEmerald)"/><rect x="14" y="13" width="7" height="7" rx="2" fill="url(#gGold)"/></svg>
+            <span>Levels</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GAMEPLAY HUD ==================== -->
+  <section id="game-screen" class="screen">
+    <header class="game-top-bar">
+      <button id="back-home-btn" class="icon-btn" aria-label="Home">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#E8F6FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <div class="level-pill">
+        <div id="hud-level-badge" class="level-pill-main">LEVEL 1</div>
+        <div id="hud-level-name" class="level-pill-sub">First Infusion</div>
+      </div>
+
+      <div class="top-right-actions">
+        <button id="game-coins-btn" class="coin-pill compact" aria-label="Open Shop">
+          <svg class="ic-coin" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="url(#gGold)" stroke="url(#gGoldRim)" stroke-width="2"/><path d="M14 8.2L16.2 12.6L20.2 14L16.2 15.4L14 19.8L11.8 15.4L7.8 14L11.8 12.6Z" fill="#FFF8D6"/></svg>
+          <span class="coin-count">150</span>
+          <span class="coin-plus">+</span>
+        </button>
+        <button id="help-btn" class="icon-btn" aria-label="How to Play">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#9CF7FF" stroke-width="2"/><path d="M9.6 9.3a2.6 2.6 0 0 1 5 .9c0 1.6-2.1 2-2.1 3.4" fill="none" stroke="#FFE58A" stroke-width="2.3" stroke-linecap="round"/><circle cx="12.4" cy="17.2" r="1.3" fill="#FFE58A"/></svg>
+        </button>
+        <button id="restart-btn" class="icon-btn" aria-label="Restart Level">
+          <svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 1 2.2 5.3M4.5 7v5h5" fill="none" stroke="#E8F6FF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Subtle top banner pill for Catalyst/Onboarding guidance (stays pinned under top bar, never overlaps board) -->
+    <div id="tip-banner" class="tip-banner">
+      <svg class="tip-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="url(#gCyan)" stroke-width="2.2"/><path d="M12 6.5 13.7 10.3 17.5 12l-3.8 1.7L12 17.5l-1.7-3.8L6.5 12l3.8-1.7L12 6.5Z" fill="url(#gGold)"/></svg>
+      <span id="tip-banner-text">Tap a vial, then pour into matching elixir</span>
+    </div>
+
+    <!-- Transparent pass-through spacer for the interactive Canvas board -->
+    <div class="board-spacer" aria-hidden="true"></div>
+
+    <!-- Persistent Bottom Power-Up Tray (4 meaningful power-ups: Undo, Hint, Extra Flask, Catalyst Surge) -->
+    <footer class="powerup-tray">
+      <button id="btn-undo" class="power-btn" aria-label="Undo Move">
+        <span class="power-ic">
+          <svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4.5 12h10a5 5 0 1 1 0 10H12" fill="none" stroke="#B6F4FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="power-name">Undo</span>
+        <span id="badge-undo" class="power-badge free">FREE</span>
+      </button>
+
+      <button id="btn-hint" class="power-btn" aria-label="Alchemist Hint">
+        <span class="power-ic">
+          <svg viewBox="0 0 24 24"><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.7.5 1.1 1.3 1.2 2.2h5.2c.1-.9.5-1.7 1.2-2.2A6.5 6.5 0 0 0 12 2.5Z" fill="url(#gGold)" stroke="#FFF7C8" stroke-width="1.3"/><rect x="9.3" y="18.2" width="5.4" height="2.4" rx="1.2" fill="#D5E4FF"/></svg>
+        </span>
+        <span class="power-name">Hint</span>
+        <span id="badge-hint" class="power-badge">2</span>
+      </button>
+
+      <button id="btn-extra-vial" class="power-btn" aria-label="Add Extra Flask">
+        <span class="power-ic">
+          <svg viewBox="0 0 24 24"><path d="M8.5 3h7v2.2l-1 1V17a3.5 3.5 0 0 1-7 0V6.2l-1-1V3Z" fill="url(#gGlass)" stroke="#B8F6FF" stroke-width="1.5"/><path d="M17.5 11v6M14.5 14h6" stroke="#7CFFC0" stroke-width="2.3" stroke-linecap="round"/></svg>
+        </span>
+        <span class="power-name">+Flask</span>
+        <span id="badge-extra-vial" class="power-badge">1</span>
+      </button>
+
+      <button id="btn-surge" class="power-btn surge-glow" aria-label="Catalyst Surge">
+        <span class="power-ic">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="url(#gCyan)" stroke-width="2.2"/><path d="M13 4.5 7.5 13h4.2L11 19.5l5.5-8.5h-4.2L13 4.5Z" fill="url(#gGold)" stroke="#FFF7C8" stroke-width="0.9"/></svg>
+        </span>
+        <span class="power-name">Surge</span>
+        <span id="badge-surge" class="power-badge">1</span>
+      </button>
+    </footer>
+  </section>
+
+  <!-- ==================== LEVEL COMPLETE MODAL ==================== -->
+  <div id="win-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="modal-card win-card">
+      <div class="win-emblem">
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="rgba(255,196,54,0.16)" stroke="url(#gGold)" stroke-width="2.5"/><path d="M32 10l6.2 12.8 14.1 2-10.2 9.9 2.4 14L32 42l-12.5 6.7 2.4-14-10.2-9.9 14.1-2L32 10Z" fill="url(#gGold)" stroke="#FFF8D2" stroke-width="1.8"/></svg>
+      </div>
+      <div class="modal-eyebrow">ELIXIRS PURIFIED</div>
+      <h2 id="win-title" class="modal-title gold-grad">LEVEL CLEARED!</h2>
+      <p id="win-sub" class="modal-sub">Masterful distillation</p>
+
+      <div class="reward-breakdown">
+        <div class="reward-row"><span>Level Clear</span><span class="reward-val">+25</span></div>
+        <div id="win-flawless-row" class="reward-row"><span>Flawless Bonus</span><span class="reward-val">+10</span></div>
+        <div id="win-streak-row" class="reward-row"><span>Streak Bonus</span><span class="reward-val">+15</span></div>
+        <div class="reward-total">
+          <span>TOTAL EARNED</span>
+          <span class="reward-total-val">
+            <svg class="ic-coin sm" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="url(#gGold)" stroke="url(#gGoldRim)" stroke-width="2"/></svg>
+            +<span id="win-coins-total">35</span>
+          </span>
+        </div>
+      </div>
+
+      <button id="win-double-btn" class="btn-reward">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="rgba(10,27,46,0.28)" stroke="#0A1B2E" stroke-width="1.8"/><path d="M10 9.2v5.6l5-2.8-5-2.8Z" fill="#0A1B2E"/></svg>
+        <span id="win-double-label">WATCH AD FOR 2X COINS</span>
+      </button>
+
+      <button id="win-next-btn" class="btn-primary">NEXT LEVEL</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAY-TO-RIDE REVIVE / CONTINUE MODAL ==================== -->
+  <div id="revive-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="revive-title">
+    <div class="modal-card revive-card">
+      <div class="win-emblem">
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="rgba(31,224,255,0.14)" stroke="url(#gCyan)" stroke-width="2.5"/><path d="M24 14h16v5l-2.5 2.5V43a8 8 0 0 1-11 0V21.5L24 19v-5Z" fill="url(#gGlass)" stroke="#B8F6FF" stroke-width="2"/><path d="M32 28v10M27 33h10" stroke="#7CFFC0" stroke-width="3.2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="modal-eyebrow">OUT OF MOVES</div>
+      <h2 id="revive-title" class="modal-title cyan-grad">KEEP BREWING?</h2>
+      <p class="modal-sub">Add an emergency Crystal Flask right now and finish this puzzle!</p>
+
+      <div class="revive-actions">
+        <button id="revive-ad-btn" class="btn-reward">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="rgba(10,27,46,0.28)" stroke="#0A1B2E" stroke-width="1.8"/><path d="M10 9.2v5.6l5-2.8-5-2.8Z" fill="#0A1B2E"/></svg>
+          <span>WATCH AD · FREE +1 FLASK</span>
+        </button>
+
+        <button id="revive-coins-btn" class="btn-primary">
+          <svg class="ic-coin sm" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="url(#gGold)" stroke="url(#gGoldRim)" stroke-width="2"/></svg>
+          <span>CONTINUE FOR 80 COINS</span>
+        </button>
+
+        <button id="revive-restart-btn" class="btn-ghost">No thanks — Restart Level</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ALCHEMIST SHOP MODAL ==================== -->
+  <div id="shop-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shop-title">
+    <div class="modal-card shop-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-eyebrow">ALCHEMIST EMPORIUM</div>
+          <h2 id="shop-title" class="modal-title gold-grad">SHOP</h2>
+        </div>
+        <button id="shop-close-btn" class="icon-btn sm" aria-label="Close Shop">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#E8F6FF" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="shop-balance-bar">
+        <div class="bal-chip"><svg class="ic-coin sm" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="url(#gGold)" stroke="url(#gGoldRim)" stroke-width="2"/></svg><span id="shop-coins-val">150</span></div>
+        <div class="bal-chip"><span>Hints</span><strong id="shop-hints-val">2</strong></div>
+        <div class="bal-chip"><span>Flasks</span><strong id="shop-flasks-val">1</strong></div>
+        <div class="bal-chip"><span>Surges</span><strong id="shop-surges-val">1</strong></div>
+      </div>
+
+      <div id="shop-list" class="shop-list"></div>
+
+      <div class="shop-footer">
+        <button id="restore-btn" class="btn-ghost sm">Restore Purchases</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LEVEL SELECT MODAL ==================== -->
+  <div id="levels-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="levels-title">
+    <div class="modal-card levels-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-eyebrow">CAMPAIGN</div>
+          <h2 id="levels-title" class="modal-title cyan-grad">SELECT LEVEL</h2>
+        </div>
+        <button id="levels-close-btn" class="icon-btn sm" aria-label="Close Levels">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#E8F6FF" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div id="levels-grid" class="levels-grid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS MODAL ==================== -->
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card settings-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-eyebrow">LABORATORY</div>
+          <h2 id="settings-title" class="modal-title cyan-grad">SETTINGS</h2>
+        </div>
+        <button id="settings-close-btn" class="icon-btn sm" aria-label="Close Settings">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#E8F6FF" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="settings-rows">
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Alchemy Audio</div>
+            <div class="setting-desc">Glass clinks, pours & crystal chimes</div>
+          </div>
+          <button id="toggle-sound-btn" class="toggle-pill on">ON</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Haptic Feedback</div>
+            <div class="setting-desc">Tactile pulses on iPhone & iPad</div>
+          </div>
+          <button id="toggle-haptics-btn" class="toggle-pill on">ON</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Elixir Glyphs</div>
+            <div class="setting-desc">Color-blind friendly alchemical symbols</div>
+          </div>
+          <button id="toggle-glyphs-btn" class="toggle-pill on">ON</button>
+        </div>
+      </div>
+
+      <div class="settings-footer">
+        <button id="settings-restore-btn" class="btn-ghost sm">Restore Purchases</button>
+        <div class="settings-version">Drip Lab v1.0 · River Development</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HOW TO PLAY MODAL ==================== -->
+  <div id="help-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card settings-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-eyebrow">ALCHEMIST GUIDE</div>
+          <h2 id="help-title" class="modal-title cyan-grad">HOW TO PLAY</h2>
+        </div>
+        <button id="help-close-btn" class="icon-btn sm" aria-label="Close Guide">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#E8F6FF" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="settings-rows">
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">1. Tap &amp; Pour</div>
+            <div class="setting-desc">Tap a vial to lift it, then tap another vial with the same top color or an empty flask.</div>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">2. Ignite Catalyst Rings</div>
+            <div class="setting-desc">Pour a matching elixir into a glowing Catalyst Ring vial to trigger Chain-Purify and uncork sealed mystery flasks.</div>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">3. Purify Every Flask</div>
+            <div class="setting-desc">Fill each vial with 4 layers of one pure elixir to seal it and clear the level!</div>
+          </div>
+        </div>
+      </div>
+      <div class="settings-footer">
+        <button id="help-gotit-btn" class="btn-primary">GOT IT</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
